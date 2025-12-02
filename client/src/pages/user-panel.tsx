@@ -55,6 +55,7 @@ function formatTimeAgo(dateString: string | null): string {
 export default function UserPanel() {
   const { uuid } = useParams<{ uuid: string }>();
   const [copied, setCopied] = useState(false);
+  const [copiedSection, setCopiedSection] = useState<string | null>(null);
 
   const { data: user, isLoading, error } = useQuery<ProxyUser>({
     queryKey: ["/api/users/uuid", uuid],
@@ -70,6 +71,12 @@ export default function UserPanel() {
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const copySection = (section: string, text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedSection(section);
+    setTimeout(() => setCopiedSection(null), 2000);
   };
 
   if (error) {
@@ -406,10 +413,15 @@ export default function UserPanel() {
                     size="sm" 
                     variant="ghost" 
                     className="h-7 text-xs"
+                    onClick={() => copySection("xray", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
                     data-testid="button-copy-xray"
                   >
-                    <Copy className="h-3 w-3 mr-1" />
-                    Copy
+                    {copiedSection === "xray" ? (
+                      <Check className="h-3 w-3 mr-1 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-1" />
+                    )}
+                    {copiedSection === "xray" ? "Copied!" : "Copy"}
                   </Button>
                 </div>
                 <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
@@ -422,17 +434,29 @@ export default function UserPanel() {
                     size="sm" 
                     variant="outline"
                     className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-600 border-amber-600/30"
+                    onClick={() => copySection("hiddify", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
                     data-testid="button-import-hiddify"
                   >
-                    Import to Hiddify
+                    {copiedSection === "hiddify" ? (
+                      <Check className="h-3 w-3 mr-2 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-2" />
+                    )}
+                    {copiedSection === "hiddify" ? "Copied to Hiddify" : "Import to Hiddify"}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline"
                     className="bg-blue-600/20 hover:bg-blue-600/30 text-blue-600 border-blue-600/30"
+                    onClick={() => copySection("v2rayng", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
                     data-testid="button-import-v2rayng"
                   >
-                    Import to V2rayNG
+                    {copiedSection === "v2rayng" ? (
+                      <Check className="h-3 w-3 mr-2 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-2" />
+                    )}
+                    {copiedSection === "v2rayng" ? "Copied to V2rayNG" : "Import to V2rayNG"}
                   </Button>
                 </div>
               </div>
@@ -445,10 +469,15 @@ export default function UserPanel() {
                     size="sm" 
                     variant="ghost" 
                     className="h-7 text-xs"
+                    onClick={() => copySection("singbox", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
                     data-testid="button-copy-singbox"
                   >
-                    <Copy className="h-3 w-3 mr-1" />
-                    Copy
+                    {copiedSection === "singbox" ? (
+                      <Check className="h-3 w-3 mr-1 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-1" />
+                    )}
+                    {copiedSection === "singbox" ? "Copied!" : "Copy"}
                   </Button>
                 </div>
                 <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
@@ -461,17 +490,29 @@ export default function UserPanel() {
                     size="sm" 
                     variant="outline"
                     className="bg-purple-600/20 hover:bg-purple-600/30 text-purple-600 border-purple-600/30"
+                    onClick={() => copySection("clashmeta", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
                     data-testid="button-import-clashmeta"
                   >
-                    Import to Clash Meta
+                    {copiedSection === "clashmeta" ? (
+                      <Check className="h-3 w-3 mr-2 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-2" />
+                    )}
+                    {copiedSection === "clashmeta" ? "Copied to Clash" : "Import to Clash Meta"}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline"
                     className="bg-green-600/20 hover:bg-green-600/30 text-green-600 border-green-600/30"
+                    onClick={() => copySection("execave", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
                     data-testid="button-import-execave"
                   >
-                    Import to Execave
+                    {copiedSection === "execave" ? (
+                      <Check className="h-3 w-3 mr-2 text-status-online" />
+                    ) : (
+                      <Copy className="h-3 w-3 mr-2" />
+                    )}
+                    {copiedSection === "execave" ? "Copied to Execave" : "Import to Execave"}
                   </Button>
                 </div>
               </div>
