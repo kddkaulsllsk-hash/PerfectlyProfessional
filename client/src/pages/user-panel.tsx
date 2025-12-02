@@ -11,6 +11,8 @@ import {
   Activity,
   Download,
   Zap,
+  RefreshCw,
+  AlertTriangle,
 } from "lucide-react";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -307,6 +309,170 @@ export default function UserPanel() {
                 <label className="text-sm font-medium text-muted-foreground">Member Since</label>
                 <div className="text-sm">
                   {formatDate(user.createdAt)}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* VLESS Proxy Configuration */}
+        {!isLoading && user && (
+          <Card className="border-primary/50">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg">VLESS Proxy Configuration</CardTitle>
+                  <CardDescription>Copy the configuration info</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Network Information */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-sm">Network Information</h3>
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="h-8 w-8"
+                    data-testid="button-refresh-network"
+                  >
+                    <RefreshCw className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Proxy Server */}
+                  <div className="space-y-3 p-3 rounded-lg border border-muted-foreground/10 bg-muted/30">
+                    <div className="flex items-center gap-2">
+                      <Wifi className="h-4 w-4 text-primary" />
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Proxy Server</p>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div>
+                        <p className="text-xs text-muted-foreground">PROXY HOST</p>
+                        <p className="font-mono text-xs">proxy1.example.com:443</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">IP ADDRESS</p>
+                        <p className="font-mono text-xs">34.210.230.103</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">LOCATION</p>
+                        <p className="text-xs">Boardman, United States</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">ISP PROVIDER</p>
+                        <p className="text-xs">Amazon-02</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Your Connection */}
+                  <div className="space-y-3 p-3 rounded-lg border border-muted-foreground/10 bg-muted/30">
+                    <div className="flex items-center gap-2">
+                      <Activity className="h-4 w-4 text-status-online" />
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Your Connection</p>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div>
+                        <p className="text-xs text-muted-foreground">YOUR IP</p>
+                        <p className="font-mono text-xs">192.168.1.100</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">LOCATION</p>
+                        <p className="text-xs">Los Angeles, United States</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">ISP PROVIDER</p>
+                        <p className="text-xs">Performance LLC</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">RISK SCORE</p>
+                        <Badge variant="secondary" className="text-xs">
+                          <AlertTriangle className="h-3 w-3 mr-1" />
+                          VERY HIGH
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Xray Core Clients */}
+              <div className="space-y-3 border-t pt-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-sm">Xray Core Clients</h3>
+                  <Button 
+                    size="sm" 
+                    variant="ghost" 
+                    className="h-7 text-xs"
+                    data-testid="button-copy-xray"
+                  >
+                    <Copy className="h-3 w-3 mr-1" />
+                    Copy
+                  </Button>
+                </div>
+                <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
+                  <code className="text-xs font-mono text-muted-foreground break-all">
+                    vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless
+                  </code>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-600 border-amber-600/30"
+                    data-testid="button-import-hiddify"
+                  >
+                    Import to Hiddify
+                  </Button>
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    className="bg-blue-600/20 hover:bg-blue-600/30 text-blue-600 border-blue-600/30"
+                    data-testid="button-import-v2rayng"
+                  >
+                    Import to V2rayNG
+                  </Button>
+                </div>
+              </div>
+
+              {/* Sing-Box Core Clients */}
+              <div className="space-y-3 border-t pt-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-sm">Sing-Box Core Clients</h3>
+                  <Button 
+                    size="sm" 
+                    variant="ghost" 
+                    className="h-7 text-xs"
+                    data-testid="button-copy-singbox"
+                  >
+                    <Copy className="h-3 w-3 mr-1" />
+                    Copy
+                  </Button>
+                </div>
+                <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
+                  <code className="text-xs font-mono text-muted-foreground break-all">
+                    vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox
+                  </code>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    className="bg-purple-600/20 hover:bg-purple-600/30 text-purple-600 border-purple-600/30"
+                    data-testid="button-import-clashmeta"
+                  >
+                    Import to Clash Meta
+                  </Button>
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    className="bg-green-600/20 hover:bg-green-600/30 text-green-600 border-green-600/30"
+                    data-testid="button-import-execave"
+                  >
+                    Import to Execave
+                  </Button>
                 </div>
               </div>
             </CardContent>
