@@ -1,4 +1,4 @@
-import { pgTable, text, varchar, integer, boolean, timestamp, real } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, bigint, boolean, timestamp, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -11,8 +11,8 @@ export const proxyUsers = pgTable("proxy_users", {
   uuid: varchar("uuid", { length: 36 }).notNull().unique(),
   name: text("name").notNull(),
   email: text("email"),
-  trafficLimit: integer("traffic_limit").notNull().default(0), // bytes, 0 = unlimited
-  trafficUsed: integer("traffic_used").notNull().default(0),
+  trafficLimit: bigint("traffic_limit", { mode: "number" }).notNull().default(0), // bytes, 0 = unlimited
+  trafficUsed: bigint("traffic_used", { mode: "number" }).notNull().default(0),
   expirationDate: text("expiration_date"), // ISO date string
   status: text("status").notNull().default("active"), // active, expired, suspended, disabled
   maxConnections: integer("max_connections").notNull().default(3),
@@ -72,8 +72,8 @@ export const connectionLogs = pgTable("connection_logs", {
   proxyEndpointId: varchar("proxy_endpoint_id", { length: 36 }),
   clientIp: text("client_ip").notNull(),
   targetHost: text("target_host"),
-  bytesIn: integer("bytes_in").notNull().default(0),
-  bytesOut: integer("bytes_out").notNull().default(0),
+  bytesIn: bigint("bytes_in", { mode: "number" }).notNull().default(0),
+  bytesOut: bigint("bytes_out", { mode: "number" }).notNull().default(0),
   duration: integer("duration"), // seconds
   status: text("status").notNull().default("connected"), // connected, disconnected, error
   connectedAt: text("connected_at").notNull(),
@@ -138,8 +138,8 @@ export const analyticsSnapshots = pgTable("analytics_snapshots", {
   timestamp: text("timestamp").notNull(),
   activeUsers: integer("active_users").notNull().default(0),
   totalConnections: integer("total_connections").notNull().default(0),
-  bandwidthIn: integer("bandwidth_in").notNull().default(0),
-  bandwidthOut: integer("bandwidth_out").notNull().default(0),
+  bandwidthIn: bigint("bandwidth_in", { mode: "number" }).notNull().default(0),
+  bandwidthOut: bigint("bandwidth_out", { mode: "number" }).notNull().default(0),
   healthyProxies: integer("healthy_proxies").notNull().default(0),
   totalProxies: integer("total_proxies").notNull().default(0),
 });
