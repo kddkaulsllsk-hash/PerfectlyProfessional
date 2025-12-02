@@ -337,6 +337,95 @@ export default function UserPanel() {
             </CardContent>
           </Card>
         )}
+
+        {/* Supported Clients */}
+        {!isLoading && user && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Supported Clients</CardTitle>
+              <CardDescription>Applications that support VLESS protocol</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* V2rayNG */}
+                <a 
+                  href="https://play.google.com/store/apps/details?id=com.v2ray.ang" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-lg border border-primary/20 hover-elevate transition-all cursor-pointer group"
+                  data-testid="client-v2rayng"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                      <span className="text-lg font-bold text-primary">📱</span>
+                    </div>
+                    <div>
+                      <p className="font-medium group-hover:text-primary transition-colors">V2rayNG</p>
+                      <p className="text-sm text-muted-foreground">Android</p>
+                    </div>
+                  </div>
+                </a>
+
+                {/* Shadowrocket */}
+                <a 
+                  href="https://apps.apple.com/us/app/shadowrocket/id932747118" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-lg border border-primary/20 hover-elevate transition-all cursor-pointer group"
+                  data-testid="client-shadowrocket"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                      <span className="text-lg font-bold text-primary">🍎</span>
+                    </div>
+                    <div>
+                      <p className="font-medium group-hover:text-primary transition-colors">Shadowrocket</p>
+                      <p className="text-sm text-muted-foreground">iOS</p>
+                    </div>
+                  </div>
+                </a>
+
+                {/* V2rayN */}
+                <a 
+                  href="https://github.com/2dust/v2rayN" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-lg border border-primary/20 hover-elevate transition-all cursor-pointer group"
+                  data-testid="client-v2rayn"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                      <span className="text-lg font-bold text-primary">🖥️</span>
+                    </div>
+                    <div>
+                      <p className="font-medium group-hover:text-primary transition-colors">V2rayN</p>
+                      <p className="text-sm text-muted-foreground">Windows</p>
+                    </div>
+                  </div>
+                </a>
+
+                {/* V2rayU */}
+                <a 
+                  href="https://github.com/yanue/V2rayU" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-lg border border-primary/20 hover-elevate transition-all cursor-pointer group"
+                  data-testid="client-v2rayu"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                      <span className="text-lg font-bold text-primary">🍎</span>
+                    </div>
+                    <div>
+                      <p className="font-medium group-hover:text-primary transition-colors">V2rayU</p>
+                      <p className="text-sm text-muted-foreground">macOS</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </main>
 
       {/* Footer */}
