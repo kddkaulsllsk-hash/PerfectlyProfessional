@@ -19,6 +19,7 @@ import {
   ChevronDown,
   AlertCircle,
   Wifi,
+  ExternalLink,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -543,6 +544,13 @@ function UserRow({
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuSeparator />
+            <DropdownMenuItem 
+              onClick={() => window.open(`/user/${user.uuid}`, "_blank")}
+              data-testid={`menu-item-open-panel-${user.id}`}
+            >
+              <ExternalLink className="mr-2 h-4 w-4" />
+              Open User Panel
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={onShowQR} data-testid={`menu-item-qr-${user.id}`}>
               <QrCode className="mr-2 h-4 w-4" />
               Show QR Code
