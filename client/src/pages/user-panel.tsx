@@ -406,114 +406,136 @@ export default function UserPanel() {
               </div>
 
               {/* Xray Core Clients */}
-              <div className="space-y-3 border-t pt-4">
+              <div className="space-y-4 border-t pt-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-sm">Xray Core Clients</h3>
                   <Button 
                     size="sm" 
-                    variant="ghost" 
-                    className="h-7 text-xs"
+                    variant="ghost"
                     onClick={() => copySection("xray", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
                     data-testid="button-copy-xray"
                   >
                     {copiedSection === "xray" ? (
-                      <Check className="h-3 w-3 mr-1 text-status-online" />
+                      <Check className="h-4 w-4 text-status-online" />
                     ) : (
-                      <Copy className="h-3 w-3 mr-1" />
+                      <Copy className="h-4 w-4" />
                     )}
-                    {copiedSection === "xray" ? "Copied!" : "Copy"}
                   </Button>
                 </div>
-                <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
-                  <code className="text-xs font-mono text-muted-foreground break-all">
+                <div className="bg-muted/50 p-4 rounded-lg border border-muted-foreground/20 overflow-x-auto max-h-32">
+                  <code className="text-xs font-mono text-foreground break-all line-clamp-5">
                     vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless
                   </code>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button 
-                    size="sm" 
-                    variant="outline"
-                    className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-600 border-amber-600/30"
-                    onClick={() => copySection("hiddify", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
-                    data-testid="button-import-hiddify"
-                  >
-                    {copiedSection === "hiddify" ? (
-                      <Check className="h-3 w-3 mr-2 text-status-online" />
-                    ) : (
-                      <Copy className="h-3 w-3 mr-2" />
-                    )}
-                    {copiedSection === "hiddify" ? "Copied to Hiddify" : "Import to Hiddify"}
-                  </Button>
-                  <Button 
-                    size="sm" 
-                    variant="outline"
-                    className="bg-blue-600/20 hover:bg-blue-600/30 text-blue-600 border-blue-600/30"
-                    onClick={() => copySection("v2rayng", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
-                    data-testid="button-import-v2rayng"
-                  >
-                    {copiedSection === "v2rayng" ? (
-                      <Check className="h-3 w-3 mr-2 text-status-online" />
-                    ) : (
-                      <Copy className="h-3 w-3 mr-2" />
-                    )}
-                    {copiedSection === "v2rayng" ? "Copied to V2rayNG" : "Import to V2rayNG"}
-                  </Button>
+                <div className="space-y-2">
+                  <div className="text-xs text-muted-foreground font-medium">Import to your client:</div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button 
+                      size="sm" 
+                      variant="secondary"
+                      onClick={() => copySection("hiddify", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
+                      data-testid="button-import-hiddify"
+                      className="flex-1 min-w-max"
+                    >
+                      {copiedSection === "hiddify" ? (
+                        <>
+                          <Check className="h-4 w-4 mr-2 text-status-online" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4 mr-2" />
+                          Hiddify
+                        </>
+                      )}
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="secondary"
+                      onClick={() => copySection("v2rayng", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&host=workers.dev#proxy-vless")}
+                      data-testid="button-import-v2rayng"
+                      className="flex-1 min-w-max"
+                    >
+                      {copiedSection === "v2rayng" ? (
+                        <>
+                          <Check className="h-4 w-4 mr-2 text-status-online" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4 mr-2" />
+                          V2rayNG
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </div>
               </div>
 
               {/* Sing-Box Core Clients */}
-              <div className="space-y-3 border-t pt-4">
+              <div className="space-y-4 border-t pt-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-sm">Sing-Box Core Clients</h3>
                   <Button 
                     size="sm" 
-                    variant="ghost" 
-                    className="h-7 text-xs"
+                    variant="ghost"
                     onClick={() => copySection("singbox", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
                     data-testid="button-copy-singbox"
                   >
                     {copiedSection === "singbox" ? (
-                      <Check className="h-3 w-3 mr-1 text-status-online" />
+                      <Check className="h-4 w-4 text-status-online" />
                     ) : (
-                      <Copy className="h-3 w-3 mr-1" />
+                      <Copy className="h-4 w-4" />
                     )}
-                    {copiedSection === "singbox" ? "Copied!" : "Copy"}
                   </Button>
                 </div>
-                <div className="bg-muted/50 p-3 rounded-lg border border-muted-foreground/10 overflow-x-auto">
-                  <code className="text-xs font-mono text-muted-foreground break-all">
+                <div className="bg-muted/50 p-4 rounded-lg border border-muted-foreground/20 overflow-x-auto max-h-32">
+                  <code className="text-xs font-mono text-foreground break-all line-clamp-5">
                     vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox
                   </code>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button 
-                    size="sm" 
-                    variant="outline"
-                    className="bg-purple-600/20 hover:bg-purple-600/30 text-purple-600 border-purple-600/30"
-                    onClick={() => copySection("clashmeta", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
-                    data-testid="button-import-clashmeta"
-                  >
-                    {copiedSection === "clashmeta" ? (
-                      <Check className="h-3 w-3 mr-2 text-status-online" />
-                    ) : (
-                      <Copy className="h-3 w-3 mr-2" />
-                    )}
-                    {copiedSection === "clashmeta" ? "Copied to Clash" : "Import to Clash Meta"}
-                  </Button>
-                  <Button 
-                    size="sm" 
-                    variant="outline"
-                    className="bg-green-600/20 hover:bg-green-600/30 text-green-600 border-green-600/30"
-                    onClick={() => copySection("execave", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
-                    data-testid="button-import-execave"
-                  >
-                    {copiedSection === "execave" ? (
-                      <Check className="h-3 w-3 mr-2 text-status-online" />
-                    ) : (
-                      <Copy className="h-3 w-3 mr-2" />
-                    )}
-                    {copiedSection === "execave" ? "Copied to Execave" : "Import to Execave"}
-                  </Button>
+                <div className="space-y-2">
+                  <div className="text-xs text-muted-foreground font-medium">Import to your client:</div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button 
+                      size="sm" 
+                      variant="secondary"
+                      onClick={() => copySection("clashmeta", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
+                      data-testid="button-import-clashmeta"
+                      className="flex-1 min-w-max"
+                    >
+                      {copiedSection === "clashmeta" ? (
+                        <>
+                          <Check className="h-4 w-4 mr-2 text-status-online" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4 mr-2" />
+                          Clash Meta
+                        </>
+                      )}
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="secondary"
+                      onClick={() => copySection("execave", "vless://d3c2d1e4-2a41-4583-9368-5528d38a2f13@proxy1.example.com:443?encryption=none&flow=xtls-rprx-vision&sni=workers.dev&type=tcp&security=tls&udp=false&singbox=1&host=workers.dev&path=%2Fapi%2Flogger%2F#proxy-singbox")}
+                      data-testid="button-import-execave"
+                      className="flex-1 min-w-max"
+                    >
+                      {copiedSection === "execave" ? (
+                        <>
+                          <Check className="h-4 w-4 mr-2 text-status-online" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4 mr-2" />
+                          Execave
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </CardContent>
