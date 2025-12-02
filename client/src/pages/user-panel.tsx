@@ -97,16 +97,9 @@ export default function UserPanel() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 py-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold">Proxy Dashboard</h1>
-            <p className="text-sm text-muted-foreground">Manage your proxy connection</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <a href="/" className="text-xs text-muted-foreground hover:text-foreground">
-              Admin
-            </a>
-          </div>
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-2xl font-bold">Proxy Dashboard</h1>
+          <p className="text-sm text-muted-foreground">Manage your proxy connection</p>
         </div>
       </header>
 
