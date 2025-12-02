@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -20,9 +20,10 @@ import SecurityPage from "@/pages/security";
 import LogsPage from "@/pages/logs";
 import QRGeneratorPage from "@/pages/qr-generator";
 import SettingsPage from "@/pages/settings";
+import UserPanel from "@/pages/user-panel";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+function AdminRouter() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
@@ -38,7 +39,7 @@ function Router() {
   );
 }
 
-function AppLayout() {
+function AdminLayout() {
   const sidebarStyle = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3.5rem",
@@ -58,10 +59,11 @@ function AppLayout() {
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
+              <UserMenu />
             </div>
           </header>
           <main className="flex-1 overflow-auto p-6">
-            <Router />
+            <AdminRouter />
           </main>
         </SidebarInset>
       </div>
@@ -69,12 +71,29 @@ function AppLayout() {
   );
 }
 
+function AppContent() {
+  const [location] = useLocation();
+
+  // User panel routes don't use admin layout
+  if (location.startsWith("/user/")) {
+    return (
+      <Switch>
+        <Route path="/user/:uuid" component={UserPanel} />
+        <Route component={NotFound} />
+      </Switch>
+    );
+  }
+
+  // Admin dashboard with layout
+  return <AdminLayout />;
+}
+
 function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vless-theme">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <AppLayout />
+          <AppContent />
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>
